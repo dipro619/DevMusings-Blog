@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevMusings · responsive tech blog</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrapper header-content">
+      <div class="logo-area">
+        <i class="fas fa-code logo-icon"></i>
+        <span class="logo-text">DevMusings</span>
+        <span class="logo-tagline">where devs think out loud</span>
+      </div>
+      <nav class="nav-links" id="mainNav">
+        <a href="#" data-page="home" class="active">Home</a>
+        <a href="#" data-page="articles">Articles</a>
+        <a href="#" data-page="guides">Guides</a>
+        <a href="#" data-page="about">About</a>
+      </nav>
+      <div class="search-icon">
+        <i class="fas fa-search"></i> <span>ctrl K</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- main container: all "pages" as switchable divs -->
+  <main class="wrapper">
+
+    <!-- H O M E   P A G E -->
+    <div id="home" class="page-content active-page">
+      <div class="main-grid">
+        <!-- left column -->
+        <div class="posts-list">
+          <article class="featured-card">
+            <div class="featured-image">
+              <div>
+                <span class="featured-label"><i class="far fa-star"></i> FEATURED MUSING</span>
+                <h1 class="featured-title">Rethinking React state<br>with compiler hints</h1>
+                <div class="featured-meta">
+                  <span><i class="far fa-calendar-alt"></i> Apr 12, 2025</span>
+                  <span><i class="far fa-clock"></i> 11 min read</span>
+                </div>
+              </div>
+              <div style="position:absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(90deg, #0f2b4b 40%, transparent 95%); z-index:1;"></div>
+            </div>
+            <div style="padding: 1.8rem;">
+              <p style="color: var(--text-light);">The future of fine-grained reactivity — exploring React compiler, signals, and your DX. <strong>Read full musing →</strong></p>
+            </div>
+          </article>
+
+          <!-- post 1 -->
+          <article class="post-item">
+            <div class="post-thumb"><i class="fas fa-database"></i></div>
+            <div class="post-content">
+              <span class="post-category">backend</span>
+              <h2 class="post-title"><a href="#">Postgres indexing strategies for JSONB</a></h2>
+              <p class="post-excerpt">GIN vs B-tree, partial indexes and when to avoid normalization.</p>
+              <div class="post-meta"><span><i class="fas fa-pen-nib"></i> 5 days ago</span><span><i class="fas fa-comment"></i> 9</span></div>
+            </div>
+          </article>
+          <!-- post 2 -->
+          <article class="post-item">
+            <div class="post-thumb"><i class="fas fa-mobile-alt"></i></div>
+            <div class="post-content">
+              <span class="post-category">mobile</span>
+              <h2 class="post-title"><a href="#">Flutter vs Compose Multiplatform: 2025</a></h2>
+              <p class="post-excerpt">After two medium apps, here’s where each shines.</p>
+              <div class="post-meta"><span><i class="fas fa-pen-nib"></i> 2 weeks ago</span><span><i class="fas fa-comment"></i> 14</span></div>
+            </div>
+          </article>
+          <!-- post 3 -->
+          <article class="post-item">
+            <div class="post-thumb"><i class="fas fa-cloud"></i></div>
+            <div class="post-content">
+              <span class="post-category">devops</span>
+              <h2 class="post-title"><a href="#">Ephemeral environments on a budget</a></h2>
+              <p class="post-excerpt">k3s + Tailscale for $5/month review apps.</p>
+              <div class="post-meta"><span><i class="fas fa-pen-nib"></i> Feb 28</span><span><i class="fas fa-comment"></i> 7</span></div>
+            </div>
+          </article>
+          <!-- post 4 -->
+          <article class="post-item">
+            <div class="post-thumb"><i class="fas fa-brain"></i></div>
+            <div class="post-content">
+              <span class="post-category">ai</span>
+              <h2 class="post-title"><a href="#">Prompt shims: wrapping LLMs for type safety</a></h2>
+              <p class="post-excerpt">Pydantic + Zod guarantee structured output.</p>
+              <div class="post-meta"><span><i class="fas fa-pen-nib"></i> Feb 15</span><span><i class="fas fa-comment"></i> 21</span></div>
+            </div>
+          </article>
+          <div style="margin: 2rem auto; text-align: center;">⬇️ older musings</div>
+        </div>
+
+        <!-- sidebar home (same for all pages, could differ but keep unified) -->
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <div class="author-avatar"><i class="fas fa-user-astronaut"></i></div>
+            <div class="author-name" style="font-size:1.5rem; font-weight:650;">Alex Rivera</div>
+            <div class="author-bio" style="margin:0.8rem 0">Staff engineer @ Fathom. Writing about code, architecture, and building.</div>
+            <div class="tech-stack">
+              <span class="tech-badge">TypeScript</span><span class="tech-badge">Go</span><span class="tech-badge">React</span><span class="tech-badge">Kubernetes</span>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <div class="sidebar-title"><i class="fas fa-fire"></i> popular now</div>
+            <div class="popular-item"><div class="popular-icon"><i class="fas fa-cubes"></i></div><div><p>Micro-frontends with module federation</p><span style="font-size:0.75rem;">3.2k reads</span></div></div>
+            <div class="popular-item"><div class="popular-icon"><i class="fas fa-network-wired"></i></div><div><p>How we debugged a TCP meltdown</p><span>2.1k reads</span></div></div>
+          </div>
+          <div class="newsletter">
+            <i class="fas fa-envelope-open-text" style="font-size:2.5rem; color:#2563eb;"></i>
+            <h4>Subscribe</h4>
+            <div class="newsletter-input"><input type="email" placeholder="your@email.com" value="alex@devmusings.xyz" disabled><button><i class="fas fa-arrow-right"></i></button></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- A R T I C L E S   P A G E -->
+    <div id="articles" class="page-content">
+      <div class="page-header">
+        <h1>📚 All Articles</h1>
+        <p>long‑form tech deep dives</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <article class="post-item" style="margin:0;">
+          <div class="post-thumb"><i class="fas fa-laptop-code"></i></div>
+          <div><span class="post-category">architecture</span><h3>Event sourcing in Rust</h3><p class="post-excerpt">Using crdb and cqrs-es ...</p><div class="post-meta"><span><i class="fas fa-calendar"></i> Apr 5</span></div></div>
+        </article>
+        <article class="post-item"><div class="post-thumb"><i class="fas fa-code"></i></div><div><span class="post-category">frontend</span><h3>CSS container queries in production</h3><p class="post-excerpt">Real‑world use cases beyond hype.</p><div class="post-meta"><span>Mar 30</span></div></div></article>
+        <article class="post-item"><div class="post-thumb"><i class="fas fa-server"></i></div><div><span class="post-category">backend</span><h3>Designing idempotent APIs</h3><p class="post-excerpt">Exactly‑once semantics with Redis.</p><div class="post-meta"><span>Mar 22</span></div></div></article>
+      </div>
+    </div>
+
+    <!-- G U I D E S   P A G E -->
+    <div id="guides" class="page-content">
+      <div class="page-header">
+        <h1>🧭 Guides & tutorials</h1>
+        <p>step‑by‑step, practical walkthroughs</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.8rem;">
+        <div class="sidebar-card" style="margin:0;"><i class="fas fa-road" style="font-size:2rem;"></i><h3 style="margin:.5rem 0;">Docker for devs</h3><p>multi‑stage builds & debugging</p></div>
+        <div class="sidebar-card" style="margin:0;"><i class="fas fa-draw-polygon"></i><h3 style="margin:.5rem 0;">WebAssembly with Go</h3><p>from zero to first component</p></div>
+        <div class="sidebar-card" style="margin:0;"><i class="fas fa-chart-line"></i><h3>Optimize React renders</h3><p>profiler, memo, and compiler</p></div>
+        <div class="sidebar-card" style="margin:0;"><i class="fas fa-database"></i><h3>SQL tips for devs</h3><p>window functions, CTEs</p></div>
+      </div>
+    </div>
+
+    <!-- A B O U T   P A G E -->
+    <div id="about" class="page-content">
+      <div class="page-header">
+        <h1>👨‍💻 About DevMusings</h1>
+        <p>personal blog by Alex Rivera</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; background: white; border-radius: 2.5rem; padding: 2.5rem; border:1px solid #e9edf2;">
+        <div style="flex: 1 1 250px; text-align: center;"><i class="fas fa-user-astronaut" style="font-size: 6rem; color: #2563eb;"></i></div>
+        <div style="flex: 3 1 300px;"><p style="font-size:1.2rem;">I'm Alex, staff engineer at Fathom. I write about real engineering challenges, code craftsmanship, and occasionally the human side of tech. DevMusings started in 2022 as a place to think out loud. All opinions are my own.</p><div class="tech-stack" style="margin-top:2rem;"><span class="tech-badge">TypeScript</span><span class="tech-badge">Go</span><span class="tech-badge">Rust</span><span class="tech-badge">Kubernetes</span></div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrapper">
+      <div class="footer-flex">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <i class="fas fa-code" style="font-size:1.8rem; color:#2563eb;"></i>
+          <span style="font-weight:600;">DevMusings Blog</span> <span>© 2025</span>
+        </div>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fas fa-rss"></i></a>
+        </div>
+      </div>
+      <hr style="margin:1.5rem 0;">
+      <p><i class="fas fa-quote-left" style="color:#94a3b8;"></i> personal tech blog – keep building 🚀</p>
+    </div>
+  </footer>
+
+  <!-- simple vanilla JS for page switching (no router needed) -->
+  <script src="main.js"></script>
+</body>
+</html>
