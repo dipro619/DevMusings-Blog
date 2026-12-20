@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Sign up | DevMusings</title>
+<!--HEAD-->
+</head>
+<body data-page="register">
+<!--HEADER-->
+<main id="main">
+<div class="wrapper">
+  <div class="page-head"><h1>Create your account</h1><p>It takes a minute. You can then comment on posts and publish your own articles and guides.</p></div>
+  <div class="admin-box login-card" style="max-width:640px">
+    <form id="registerForm" novalidate>
+      <div class="two">
+        <div class="field"><label for="rn">Full name</label><input id="rn" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="ru">Username</label><input id="ru" name="username" autocomplete="username" placeholder="letters, numbers, _" required></div>
+      </div>
+      <div class="field"><label for="re">Email address</label><input id="re" name="email" type="email" autocomplete="email" required></div>
+      <div class="two">
+        <div class="field"><label for="rp">Password</label><input id="rp" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="at least 8 characters" required></div>
+        <div class="field"><label for="rc">Confirm password</label><input id="rc" name="confirm" type="password" autocomplete="new-password" required></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="rph">Phone <small>(optional)</small></label><input id="rph" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="rl">Location <small>(optional)</small></label><input id="rl" name="location" autocomplete="address-level2" placeholder="City, Country"></div>
+      </div>
+      <div class="field"><label for="rb">Short bio <small>(optional)</small></label><textarea id="rb" name="bio" maxlength="300" style="min-height:90px"></textarea></div>
+      <button class="btn" type="submit" style="width:100%">Create account</button>
+      <p class="form-msg" role="alert" aria-live="polite"></p>
+    </form>
+    <p class="note">Already have an account? <a href="/login" id="toLogin" style="color:var(--blue)">Log in</a></p>
+  </div>
+</div>
+</main>
+<!--FOOTER-->
+</body>
+</html>

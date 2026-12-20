@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Search | DevMusings</title>
+<!--HEAD-->
+</head>
+<body data-page="search">
+<!--HEADER-->
+<main id="main">
+<div class="wrapper">
+  <div class="page-head"><h1>Search</h1><p>Find any article or guide by title, summary or topic.</p></div>
+  <form class="search-form" id="searchForm" role="search" action="/search">
+    <label class="sr" for="sq">Search DevMusings</label>
+    <input id="sq" type="search" name="q" placeholder="Try Postgres, React or Docker" autofocus>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div class="filters" id="filters" aria-label="Filter by topic"></div>
+  <p class="meta" id="count" role="status"></p>
+  <div id="list" style="max-width:820px"></div>
+  <div class="pager" id="pager" style="margin-bottom:4rem"></div>
+</div>
+</main>
+<!--FOOTER-->
+</body>
+</html>

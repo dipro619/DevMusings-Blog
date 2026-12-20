@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Articles | DevMusings</title>
+<!--HEAD-->
+</head>
+<body data-page="articles">
+<!--HEADER-->
+<main id="main">
+<div class="wrapper">
+  <div class="page-head"><h1>Articles</h1><p>Long-form deep dives on code, systems and the decisions behind them.</p></div>
+  <div class="layout">
+    <section class="col" id="col">
+      <form class="search-form" id="searchForm" role="search" action="/articles">
+        <label class="sr" for="aq">Search articles</label>
+        <input id="aq" type="search" name="q" placeholder="Search articles">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="filters" id="filters" aria-label="Filter by topic"></div>
+      <p class="meta" id="count" role="status"></p>
+      <div class="stack" id="list" data-type="article"><p class="empty">Loading articles...</p></div>
+      <div class="pager" id="pager"></div>
+    </section>
+    <aside id="side" aria-label="Sidebar"></aside>
+  </div>
+</div>
+</main>
+<!--FOOTER-->
+</body>
+</html>

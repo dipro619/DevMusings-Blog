@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Admin panel | DevMusings</title>
+<!--HEAD-->
+<meta name="robots" content="noindex">
+</head>
+<body data-page="admin" class="admin-body">
+<header class="admin-top">
+  <div class="admin-brand"><i class="fa-solid fa-gauge"></i><span>DevMusings Admin</span></div>
+  <div class="admin-top-actions">
+    <button class="btn ghost sm" id="adminLogout" type="button" hidden><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+    <button class="btn sm" id="viewSite" type="button"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</button>
+  </div>
+</header>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<main id="main" class="admin-main">
+  <section id="login" class="admin-box" style="max-width:420px;margin:4rem auto">
+    <h2>Admin sign in</h2>
+    <p class="note" style="margin-bottom:1rem">You stay inside the admin panel until you press <strong>View website</strong>.</p>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="form-msg" id="loginMsg" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+  <div id="panel" class="admin-shell" hidden>
+    <nav class="admin-nav" id="adminNav" aria-label="Admin sections"></nav>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</main>
+<script src="/js/postform.js" defer></script>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

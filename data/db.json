@@ -1,0 +1,1109 @@
+{
+  "posts": [
+    {
+      "slug": "rethinking-react-state-with-compiler-hints",
+      "title": "Rethinking React state with compiler hints",
+      "excerpt": "The future of fine-grained reactivity: what the React compiler, signals and your daily workflow have in common.",
+      "category": "frontend",
+      "type": "article",
+      "featured": true,
+      "icon": "fa-brands fa-react",
+      "date": "2026-04-12T09:00:00Z",
+      "readTime": 11,
+      "views": 3420,
+      "body": [
+        "Most state bugs in React come from the same place: we tell the framework what changed instead of letting it work that out. The React compiler moves in that direction by memoizing values automatically, so you stop writing useMemo and useCallback by hand.",
+        "# What the compiler actually does",
+        "It analyses your components at build time and inserts caching where inputs have not changed. Code that follows the rules of React gets faster for free, and code that breaks them is reported instead of silently misbehaving.",
+        "Signals take a different road to the same goal: components subscribe to the exact values they read. Both ideas reward the same habit, which is keeping state small, local and derived from a single source."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "postgres-indexing-strategies-for-jsonb",
+      "title": "Postgres indexing strategies for JSONB",
+      "excerpt": "GIN versus B-tree, partial indexes, and when it is better to give a field its own column.",
+      "category": "backend",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-database",
+      "date": "2026-04-02T09:00:00Z",
+      "readTime": 7,
+      "views": 2210,
+      "body": [
+        "JSONB is flexible, and that flexibility is exactly why queries on it get slow. Without an index, every filter on a JSON key scans the whole table.",
+        "# Pick the index for the query",
+        "A GIN index on the whole column is a good default when you search with containment operators. If you filter on one key all the time, an expression B-tree index on that key is smaller and faster.",
+        "Once a field appears in most queries, move it into a real column. You get constraints, statistics and simpler SQL in return."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "flutter-vs-compose-multiplatform",
+      "title": "Flutter vs Compose Multiplatform in practice",
+      "excerpt": "After shipping two medium-sized apps, here is where each toolkit works well and where it gets in the way.",
+      "category": "mobile",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-mobile-screen",
+      "date": "2026-03-24T09:00:00Z",
+      "readTime": 9,
+      "views": 1760,
+      "body": [
+        "Both toolkits promise one codebase for several platforms. In practice the real question is what you already know and what your app needs from the platform.",
+        "Flutter has a larger ecosystem of ready-made packages and very consistent rendering. Compose Multiplatform fits teams that already write Kotlin and want to share business logic while staying close to native APIs.",
+        "For a small team starting fresh, pick the language your team enjoys. For an existing Android codebase, Compose is usually the shorter path."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "ephemeral-environments-on-a-budget",
+      "title": "Ephemeral environments on a budget",
+      "excerpt": "Review apps for every pull request using a small k3s cluster and a private network, for about five dollars a month.",
+      "category": "devops",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-cloud",
+      "date": "2026-02-28T09:00:00Z",
+      "readTime": 6,
+      "views": 1190,
+      "body": [
+        "A preview environment per pull request catches problems that unit tests never will. The usual objection is cost, but a single small server can host a lot of short-lived apps.",
+        "k3s gives you a lightweight Kubernetes, and a private network keeps previews away from the public internet. A pipeline step creates a namespace per branch and deletes it when the pull request closes.",
+        "Set resource limits on every preview. One forgotten app with no limits is enough to starve the rest."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "prompt-shims-type-safe-llm-output",
+      "title": "Prompt shims: type-safe output from LLMs",
+      "excerpt": "Use schema libraries such as Pydantic and Zod to make structured model output something your code can trust.",
+      "category": "ai",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-brain",
+      "date": "2026-02-15T09:00:00Z",
+      "readTime": 8,
+      "views": 2890,
+      "body": [
+        "A model that returns almost-valid JSON is more dangerous than one that fails loudly. A thin wrapper around the call can describe the expected shape, parse the reply and reject anything that does not match.",
+        "When validation fails, send the error back to the model and ask it to correct itself. Two or three attempts fix most malformed replies, and anything still failing should surface as a normal error.",
+        "Keep the schema as small as possible. Fewer fields means fewer ways to be wrong."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "event-sourcing-in-rust",
+      "title": "Event sourcing in Rust",
+      "excerpt": "Storing facts instead of current state, and what Rust types do to make that approach safer.",
+      "category": "architecture",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-laptop-code",
+      "date": "2026-04-05T09:00:00Z",
+      "readTime": 12,
+      "views": 980,
+      "body": [
+        "In event sourcing, the database holds a log of things that happened, and the current state is computed by replaying them. You gain a perfect audit trail and the ability to rebuild read models whenever you need.",
+        "Rust enums map neatly onto events: the compiler forces you to handle every variant when you fold the log into state.",
+        "The cost is complexity. Use it where history matters, such as payments or inventory, and skip it for simple CRUD screens."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "css-container-queries-in-production",
+      "title": "CSS container queries in production",
+      "excerpt": "Real-world uses of container queries, beyond the demos.",
+      "category": "frontend",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-code",
+      "date": "2026-03-30T09:00:00Z",
+      "readTime": 5,
+      "views": 1530,
+      "body": [
+        "Media queries respond to the screen. Container queries respond to the space a component actually has, which is what you want in a design system where the same card appears in a sidebar and in a wide grid.",
+        "Mark a wrapper as a container, then write rules for the component against that container width. The component now adapts anywhere you place it.",
+        "Keep a media-query fallback for page-level layout. Container queries are best for components."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "designing-idempotent-apis",
+      "title": "Designing idempotent APIs",
+      "excerpt": "How to make retries safe so a customer is never charged twice.",
+      "category": "backend",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-server",
+      "date": "2026-03-22T09:00:00Z",
+      "readTime": 8,
+      "views": 1670,
+      "body": [
+        "Networks fail, and clients retry. An idempotent endpoint gives the same result no matter how many times the same request arrives.",
+        "The usual approach is an idempotency key sent by the client. The server stores the key with the response, and a repeated request returns the stored response instead of running the work again.",
+        "Store keys in a fast store with an expiry, and make the check and the write happen in one atomic step."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "docker-for-devs",
+      "title": "Docker for developers",
+      "excerpt": "Multi-stage builds, smaller images and how to debug a container that will not start.",
+      "category": "devops",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-docker",
+      "date": "2026-01-20T09:00:00Z",
+      "readTime": 10,
+      "views": 4100,
+      "body": [
+        "# Start with a small base image",
+        "Pick a slim or distroless base and copy in only what the app needs at runtime. A multi-stage build compiles in one stage and ships the result in a tiny final stage.",
+        "# Debugging a container",
+        "Read the logs first. If the container exits immediately, run it with an interactive shell instead of the default command and look around. Most failures are a missing file or a wrong working directory."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "webassembly-with-go",
+      "title": "WebAssembly with Go",
+      "excerpt": "From an empty folder to your first Go function running in the browser.",
+      "category": "frontend",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-microchip",
+      "date": "2026-01-08T09:00:00Z",
+      "readTime": 9,
+      "views": 1320,
+      "body": [
+        "# Build the module",
+        "Go can compile to WebAssembly by setting the target operating system to js and the architecture to wasm. The output is a single .wasm file.",
+        "# Load it in a page",
+        "Copy the wasm_exec.js helper that ships with Go, instantiate the module with it, and call the exported functions from JavaScript. Start with something tiny, such as a function that adds two numbers, before moving real logic over."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "optimize-react-renders",
+      "title": "Optimize React renders",
+      "excerpt": "Use the profiler to find real problems before reaching for memo.",
+      "category": "frontend",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-gauge-high",
+      "date": "2025-12-18T09:00:00Z",
+      "readTime": 7,
+      "views": 2750,
+      "body": [
+        "# Measure first",
+        "Open the React profiler, record the interaction that feels slow and look for components that render often or take a long time.",
+        "# Then fix the cause",
+        "Common fixes are moving state closer to where it is used, splitting a large component, and passing stable props. Reach for memo only on components the profiler shows are expensive."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "sql-tips-for-developers",
+      "title": "SQL tips for developers",
+      "excerpt": "Window functions, common table expressions and habits that make queries easier to read.",
+      "category": "backend",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-table",
+      "date": "2025-12-02T09:00:00Z",
+      "readTime": 8,
+      "views": 3050,
+      "body": [
+        "# Use CTEs to name steps",
+        "A common table expression gives a name to an intermediate result, so a long query reads from top to bottom like a short program.",
+        "# Window functions",
+        "They let you rank rows, compute running totals and compare a row with the previous one without collapsing the result set. Learn row_number, lag and sum over a partition first."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "images": [],
+      "status": "published"
+    },
+    {
+      "slug": "getting-started-with-git-and-github",
+      "title": "Getting started with Git and GitHub",
+      "excerpt": "Create a repository, make commits, branch safely and publish your work in about twenty minutes.",
+      "category": "tools",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-git-alt",
+      "images": [],
+      "date": "2026-05-02T09:00:00Z",
+      "readTime": 8,
+      "views": 2380,
+      "body": [
+        "# Install and configure",
+        "Install Git, then set your name and email once with git config. Every commit you make is stamped with them.",
+        "# The daily loop",
+        "Edit files, stage them with git add, and save a snapshot with git commit. Use a branch for each new idea so the main branch always stays working.",
+        "# Share it",
+        "Create an empty repository on GitHub, add it as a remote, and push your branch. A pull request lets someone review the change before it is merged."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "build-a-rest-api-with-nodejs",
+      "title": "Build a REST API with Node.js",
+      "excerpt": "Routes, JSON bodies, validation and error handling using nothing but Node and a small amount of structure.",
+      "category": "backend",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-node-js",
+      "images": [],
+      "date": "2026-05-09T09:00:00Z",
+      "readTime": 11,
+      "views": 3110,
+      "body": [
+        "# Start with the routes",
+        "A REST API maps a URL and an HTTP method to an action. GET reads, POST creates, PUT or PATCH updates and DELETE removes.",
+        "# Validate every input",
+        "Never trust the request body. Check types and lengths before you touch the data, and return a clear 400 error when something is wrong.",
+        "# Keep errors consistent",
+        "Return the same JSON shape for every error, with a short message the client can show. It makes the frontend much simpler."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "responsive-layouts-with-css-grid",
+      "title": "Responsive layouts with CSS Grid",
+      "excerpt": "Build a page layout that adapts from phone to desktop with a few lines of CSS.",
+      "category": "web-design",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-table-cells",
+      "images": [],
+      "date": "2026-05-16T09:00:00Z",
+      "readTime": 7,
+      "views": 1980,
+      "body": [
+        "# Define the grid",
+        "Set display to grid on a wrapper and describe the columns. The repeat function with auto-fill and minmax creates columns that wrap by themselves.",
+        "# Place the items",
+        "Items flow into the grid automatically. Use grid-column to make a feature card span more than one column.",
+        "# Add one breakpoint",
+        "Often a single media query that changes the column count is enough. Test at narrow widths first."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "javascript-async-await-explained",
+      "title": "JavaScript async and await explained",
+      "excerpt": "Promises without the confusion: how to write asynchronous code that reads from top to bottom.",
+      "category": "frontend",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-js",
+      "images": [],
+      "date": "2026-05-23T09:00:00Z",
+      "readTime": 9,
+      "views": 3560,
+      "body": [
+        "# Promises in one minute",
+        "A promise represents a value that will arrive later. It can be pending, fulfilled or rejected.",
+        "# Use await",
+        "Inside an async function, await pauses until the promise settles, so the code below it reads like normal synchronous code.",
+        "# Handle errors",
+        "Wrap awaited calls in try and catch. Use Promise.all when several requests are independent and can run at the same time."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "secure-your-web-app-owasp-basics",
+      "title": "Secure your web app: OWASP basics",
+      "excerpt": "The handful of mistakes behind most breaches, and the simple habits that prevent them.",
+      "category": "cybersecurity",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-shield-halved",
+      "images": [],
+      "date": "2026-05-30T09:00:00Z",
+      "readTime": 12,
+      "views": 4020,
+      "body": [
+        "# Injection and XSS",
+        "Never build SQL by joining strings. Use parameterised queries. Escape anything a user typed before putting it into a page.",
+        "# Broken access control",
+        "Check on the server that the logged-in user is allowed to do the action. Hiding a button is not security.",
+        "# Keep secrets out of code",
+        "Store keys in environment variables, never in the repository, and keep dependencies updated."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "password-hashing-done-right",
+      "title": "Password hashing done right",
+      "excerpt": "Why you never store passwords, and how to hash them properly with a slow algorithm and a salt.",
+      "category": "cybersecurity",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-lock",
+      "images": [],
+      "date": "2026-06-06T09:00:00Z",
+      "readTime": 6,
+      "views": 2710,
+      "body": [
+        "# Never store the password",
+        "If your database leaks, plain or lightly hashed passwords leak with it. Store only a hash.",
+        "# Use a slow, salted hash",
+        "Algorithms such as scrypt, bcrypt and Argon2 are deliberately slow and use a random salt, which makes guessing attacks expensive.",
+        "# Compare safely",
+        "Verify with a constant-time comparison and return the same error for a wrong password and an unknown user."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "linux-command-line-for-beginners",
+      "title": "Linux command line for beginners",
+      "excerpt": "The twenty commands that cover most daily work in a terminal.",
+      "category": "tools",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-linux",
+      "images": [],
+      "date": "2026-06-13T09:00:00Z",
+      "readTime": 9,
+      "views": 2240,
+      "body": [
+        "# Move around",
+        "Use pwd to see where you are, ls to list files and cd to change folder. Tab completes names for you.",
+        "# Work with files",
+        "cp copies, mv moves or renames, rm deletes and mkdir creates a folder. Be careful: rm has no recycle bin.",
+        "# Find things",
+        "grep searches inside files, find searches for names, and the pipe symbol sends one command output into the next."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "design-a-database-schema",
+      "title": "Design a database schema step by step",
+      "excerpt": "Turn a plain description of your app into clean tables, keys and relationships.",
+      "category": "database",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-table",
+      "images": [],
+      "date": "2026-06-20T09:00:00Z",
+      "readTime": 10,
+      "views": 2890,
+      "body": [
+        "# List the things",
+        "Write down the nouns in your app, such as users, posts and comments. Each one usually becomes a table.",
+        "# Connect them",
+        "A foreign key links a row to another table. A many-to-many relation needs a small joining table between the two.",
+        "# Add constraints",
+        "Use primary keys, unique columns and not-null rules so the database itself refuses bad data."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "write-your-first-unit-tests",
+      "title": "Write your first unit tests",
+      "excerpt": "Learn the arrange, act, assert pattern by testing a small function.",
+      "category": "testing",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-vial",
+      "images": [],
+      "date": "2026-06-27T09:00:00Z",
+      "readTime": 8,
+      "views": 1760,
+      "body": [
+        "# Pick a small function",
+        "Start with a pure function that takes input and returns output. It needs no setup and is easy to test.",
+        "# Arrange, act, assert",
+        "Prepare the input, call the function, then check the result. One test should check one behaviour.",
+        "# Run them often",
+        "Tests are only useful if they run on every change, so connect them to your editor or a pipeline."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "deploy-a-node-app-on-a-vps",
+      "title": "Deploy a Node app on a VPS",
+      "excerpt": "From a blank Linux server to a running site with a process manager and HTTPS.",
+      "category": "devops",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-server",
+      "images": [],
+      "date": "2026-07-04T09:00:00Z",
+      "readTime": 12,
+      "views": 2430,
+      "body": [
+        "# Prepare the server",
+        "Create a non-root user, enable the firewall and install Node. Copy your code over with git or rsync.",
+        "# Keep it running",
+        "Use a process manager such as systemd or PM2 so the app restarts after a crash or a reboot.",
+        "# Add a reverse proxy and HTTPS",
+        "Put Nginx in front of the app and get a free certificate from Let us Encrypt so visitors connect securely."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "build-a-chatbot-with-an-llm-api",
+      "title": "Build a chatbot with an LLM API",
+      "excerpt": "A small chatbot that remembers the conversation, using a hosted language model.",
+      "category": "ai",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-robot",
+      "images": [],
+      "date": "2026-07-11T09:00:00Z",
+      "readTime": 11,
+      "views": 3680,
+      "body": [
+        "# Send messages",
+        "A chat API takes a list of messages with roles such as system, user and assistant, and returns the next reply.",
+        "# Keep the history",
+        "The model has no memory between calls. Send the earlier messages every time, and trim old ones to stay within limits.",
+        "# Protect your key",
+        "Call the API from your server, never from the browser, so your key stays private."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "python-for-data-analysis-starter",
+      "title": "Python for data analysis: a starter",
+      "excerpt": "Load a CSV, clean it and answer questions with pandas in a few lines.",
+      "category": "ai",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-python",
+      "images": [],
+      "date": "2026-07-18T09:00:00Z",
+      "readTime": 10,
+      "views": 2570,
+      "body": [
+        "# Load the data",
+        "pandas reads a CSV into a table called a DataFrame. Look at the first rows and the column types before anything else.",
+        "# Clean it",
+        "Drop duplicates, fill or remove missing values and fix wrong types. Most analysis time goes here.",
+        "# Ask questions",
+        "Group, filter and sum to answer a question, then plot the result so the pattern is easy to see."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "figma-to-code-workflow",
+      "title": "A Figma to code workflow that works",
+      "excerpt": "How to turn a design file into clean HTML and CSS without losing the details.",
+      "category": "web-design",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-brands fa-figma",
+      "images": [],
+      "date": "2026-07-25T09:00:00Z",
+      "readTime": 8,
+      "views": 1890,
+      "body": [
+        "# Read the design system",
+        "Note the colors, fonts and spacing scale first and turn them into CSS variables.",
+        "# Build the layout, then the details",
+        "Start with the structure using flex or grid, then add typography, states and hover effects.",
+        "# Compare side by side",
+        "Place your page next to the design at the same width and fix the differences one by one."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "ci-cd-with-github-actions",
+      "title": "CI/CD with GitHub Actions",
+      "excerpt": "Run your tests and deploy automatically every time you push.",
+      "category": "devops",
+      "type": "guide",
+      "featured": false,
+      "icon": "fa-solid fa-gears",
+      "images": [],
+      "date": "2026-08-01T09:00:00Z",
+      "readTime": 9,
+      "views": 3210,
+      "body": [
+        "# Add a workflow file",
+        "Create a YAML file in the workflows folder of your repository. It describes when to run and which steps to execute.",
+        "# Test on every push",
+        "Check out the code, install dependencies and run the tests. A failing run blocks a bad change before it merges.",
+        "# Deploy on main",
+        "Add a second job that runs only on the main branch and publishes the site or the server."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "why-i-started-learning-cybersecurity",
+      "title": "Why I started learning cybersecurity",
+      "excerpt": "Building websites made me curious about how they break, so I began learning how attackers think.",
+      "category": "cybersecurity",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-user-secret",
+      "images": [],
+      "date": "2026-08-08T09:00:00Z",
+      "readTime": 7,
+      "views": 2150,
+      "body": [
+        "I started as a web developer who only cared about making things work. Then I saw how many small mistakes can expose a whole site, and I wanted to understand them from the other side.",
+        "# Start with the basics",
+        "Networking, the web request cycle and the common vulnerability types give you a map. Hands-on practice on legal training platforms makes it stick.",
+        "Security is not a separate job from development. Every developer who understands it writes better software."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "ai-assistants-in-daily-development",
+      "title": "AI assistants in daily development",
+      "excerpt": "Where an AI assistant saves real time, and where it still needs a careful human reviewer.",
+      "category": "ai",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-wand-magic-sparkles",
+      "images": [],
+      "date": "2026-08-15T09:00:00Z",
+      "readTime": 8,
+      "views": 3340,
+      "body": [
+        "AI assistants are good at boilerplate, explaining unfamiliar code and drafting tests. They save the most time on work you already understand.",
+        "# Review everything",
+        "A suggestion can look right and still be wrong. Read it like a pull request from a new teammate and run it before you trust it.",
+        "Treat the assistant as a fast partner, not as the author. You remain responsible for the result."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "sql-vs-nosql-how-to-decide",
+      "title": "SQL vs NoSQL: how to decide",
+      "excerpt": "A practical way to choose between a relational database and a document store.",
+      "category": "database",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-database",
+      "images": [],
+      "date": "2026-08-22T09:00:00Z",
+      "readTime": 9,
+      "views": 2760,
+      "body": [
+        "Start from your data, not from the trend. If your data has clear relationships and you need consistent transactions, a relational database is usually the safer choice.",
+        "# When documents fit",
+        "Document stores work well when records are self-contained and the shape changes often, such as content, events or user preferences.",
+        "Many real systems use both. Choose per problem and avoid moving everything for fashion."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "dark-mode-design-decisions",
+      "title": "Dark mode design decisions",
+      "excerpt": "Dark mode is not just inverted colors. These choices make it comfortable to read.",
+      "category": "web-design",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-circle-half-stroke",
+      "images": [],
+      "date": "2026-08-29T09:00:00Z",
+      "readTime": 6,
+      "views": 1640,
+      "body": [
+        "Pure black with pure white text is harsh. A dark grey background with slightly softened text is easier on the eyes.",
+        "# Rethink your accent color",
+        "Saturated colors that look good on white can glow on dark. Lighten and desaturate them a little.",
+        "Define colors as variables from the start so one switch can change the whole theme."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "how-to-stand-out-as-a-junior-developer",
+      "title": "How to stand out as a junior developer",
+      "excerpt": "You do not need years of experience to be noticed. You need visible proof that you finish things.",
+      "category": "career",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-seedling",
+      "images": [],
+      "date": "2026-09-05T09:00:00Z",
+      "readTime": 8,
+      "views": 3870,
+      "body": [
+        "Employers look for evidence. A few complete projects with a live demo and a clear README beat a long list of half-finished tutorials.",
+        "# Write about what you learn",
+        "A short post explaining a problem you solved shows how you think, and it helps other learners too.",
+        "Be consistent. Small steady progress over months is more convincing than one big burst."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "freelancing-as-a-student-developer",
+      "title": "Freelancing as a student developer",
+      "excerpt": "Balancing classes and client work, finding your first clients and getting paid fairly.",
+      "category": "career",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-briefcase",
+      "images": [],
+      "date": "2026-09-12T09:00:00Z",
+      "readTime": 9,
+      "views": 3020,
+      "body": [
+        "Start with people you know: local shops, student clubs and small businesses often need a simple website.",
+        "# Agree on scope in writing",
+        "Most freelance problems come from unclear expectations. Write down what is included, the timeline and the price before you start.",
+        "Protect your study time. A reliable delivery schedule matters more than taking every project."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "lessons-from-building-a-startup-as-a-student",
+      "title": "Lessons from building a startup as a student",
+      "excerpt": "What building a small venture while studying computer science taught me about shipping and people.",
+      "category": "career",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-rocket",
+      "images": [],
+      "date": "2026-09-19T09:00:00Z",
+      "readTime": 10,
+      "views": 2640,
+      "body": [
+        "Shipping something small and real teaches more than planning something perfect. Customers give feedback that no classroom can.",
+        "# Learn the non-code skills",
+        "Talking to clients, pricing your work and managing a deadline were harder than the programming.",
+        "Start small, keep your costs low and treat every project as practice for the next one."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "testing-pyramid-in-practice",
+      "title": "The testing pyramid in practice",
+      "excerpt": "Many fast unit tests, fewer integration tests and a handful of end-to-end tests.",
+      "category": "testing",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-flask",
+      "images": [],
+      "date": "2026-09-26T09:00:00Z",
+      "readTime": 8,
+      "views": 1580,
+      "body": [
+        "The pyramid is a guide for where to spend effort. Unit tests are quick and pinpoint the failure, so you want many of them.",
+        "# Integration and end to end",
+        "Integration tests check that parts work together. End-to-end tests follow a real user path and are the slowest, so keep them for the critical flows.",
+        "If your suite is slow or flaky, people stop trusting it. Keep it fast and deterministic."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "monolith-first-then-split",
+      "title": "Monolith first, then split",
+      "excerpt": "Why most projects should start as one deployable app and break it apart only when it hurts.",
+      "category": "architecture",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-cubes",
+      "images": [],
+      "date": "2026-10-03T09:00:00Z",
+      "readTime": 9,
+      "views": 2290,
+      "body": [
+        "Microservices solve organisation and scaling problems that a new project does not have yet. They also add network failures and operational work.",
+        "# Design clean modules",
+        "Keep clear boundaries inside the monolith. If a module has a stable interface, you can extract it later.",
+        "Split when a real pain appears, such as a team bottleneck or a part that needs to scale alone."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "web-performance-budget-for-small-sites",
+      "title": "A web performance budget for small sites",
+      "excerpt": "Set limits for page weight and script size, and your site stays fast as it grows.",
+      "category": "frontend",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-gauge-high",
+      "images": [],
+      "date": "2026-10-10T09:00:00Z",
+      "readTime": 7,
+      "views": 2470,
+      "body": [
+        "A performance budget is a limit you agree not to exceed, such as total page size or the amount of JavaScript.",
+        "# Easy wins",
+        "Compress and resize images, load fonts carefully and delay scripts that are not needed for the first view.",
+        "Measure on a slow phone and a slow connection. If it is fast there, it is fast everywhere."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "phishing-how-attacks-work-and-how-to-spot-them",
+      "title": "Phishing: how attacks work and how to spot them",
+      "excerpt": "Most account takeovers start with a convincing message. Learn the signs and the habits that stop them.",
+      "category": "cybersecurity",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-solid fa-shield-virus",
+      "images": [],
+      "date": "2026-10-17T09:00:00Z",
+      "readTime": 8,
+      "views": 3450,
+      "body": [
+        "Phishing tricks a person into giving away a password or clicking a harmful link. It works because it looks routine and urgent.",
+        "# Signs to check",
+        "Look at the real sender address, hover over links before clicking and be careful with messages that pressure you to act immediately.",
+        "Use a password manager and two-factor authentication. Even if a password leaks, a second factor can still protect the account."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    },
+    {
+      "slug": "open-source-first-contribution",
+      "title": "Making your first open source contribution",
+      "excerpt": "Start with documentation and small fixes. They are welcome and teach you the workflow.",
+      "category": "tools",
+      "type": "article",
+      "featured": false,
+      "icon": "fa-brands fa-github",
+      "images": [],
+      "date": "2026-10-24T09:00:00Z",
+      "readTime": 8,
+      "views": 2810,
+      "body": [
+        "Contributing feels intimidating, but projects need help with typos, examples and small bugs as much as new features.",
+        "# Find a good first issue",
+        "Many repositories label beginner friendly issues. Read the contributing guide before you open a pull request.",
+        "Be patient with reviews. Every comment is free feedback from an experienced developer."
+      ],
+      "author": "Dipro Saha",
+      "authorId": "",
+      "status": "published"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c1",
+      "slug": "rethinking-react-state-with-compiler-hints",
+      "name": "Priya",
+      "text": "Great overview. The point about keeping state derived from one source matches what I see in code reviews.",
+      "date": "2026-04-13T08:30:00Z",
+      "avatar": "",
+      "userId": ""
+    }
+  ],
+  "messages": [],
+  "subscribers": [],
+  "developers": [
+    {
+      "id": "dipro-saha",
+      "name": "Dipro Saha",
+      "role": "Web designer & developer",
+      "top": true,
+      "avatar": "",
+      "tags": [
+        "Web Design",
+        "Web Development",
+        "AI",
+        "Cybersecurity"
+      ],
+      "github": "",
+      "x": "",
+      "linkedin": "",
+      "facebook": "",
+      "portfolio": ""
+    },
+    {
+      "tags": [],
+      "facebook": "",
+      "linkedin": "",
+      "x": "",
+      "id": "dan-abramov",
+      "name": "Dan Abramov",
+      "role": "Co-creator of Redux, writes about React",
+      "avatar": "https://github.com/gaearon.png?size=96",
+      "github": "https://github.com/gaearon",
+      "portfolio": "https://overreacted.io",
+      "top": false
+    },
+    {
+      "tags": [],
+      "facebook": "",
+      "linkedin": "",
+      "x": "https://x.com/youyuxi",
+      "id": "evan-you",
+      "name": "Evan You",
+      "role": "Creator of Vue.js and Vite",
+      "avatar": "https://github.com/yyx990803.png?size=96",
+      "github": "https://github.com/yyx990803",
+      "portfolio": "https://evanyou.me",
+      "top": false
+    },
+    {
+      "tags": [],
+      "facebook": "",
+      "linkedin": "",
+      "x": "https://x.com/kentcdodds",
+      "id": "kent-c-dodds",
+      "name": "Kent C. Dodds",
+      "role": "Web developer and educator",
+      "avatar": "https://github.com/kentcdodds.png?size=96",
+      "github": "https://github.com/kentcdodds",
+      "portfolio": "https://kentcdodds.com",
+      "top": false
+    },
+    {
+      "tags": [],
+      "facebook": "",
+      "linkedin": "",
+      "x": "https://x.com/addyosmani",
+      "id": "addy-osmani",
+      "name": "Addy Osmani",
+      "role": "Engineering leader on Google Chrome",
+      "avatar": "https://github.com/addyosmani.png?size=96",
+      "github": "https://github.com/addyosmani",
+      "portfolio": "https://addyosmani.com",
+      "top": false
+    }
+  ],
+  "categories": [
+    {
+      "slug": "frontend",
+      "name": "Frontend",
+      "icon": "fa-solid fa-window-maximize",
+      "desc": "Browsers, frameworks, CSS and everything the user sees."
+    },
+    {
+      "slug": "backend",
+      "name": "Backend",
+      "icon": "fa-solid fa-server",
+      "desc": "APIs, databases and the services behind the screen."
+    },
+    {
+      "slug": "mobile",
+      "name": "Mobile",
+      "icon": "fa-solid fa-mobile-screen",
+      "desc": "Android, iOS and cross-platform app building."
+    },
+    {
+      "slug": "devops",
+      "name": "DevOps",
+      "icon": "fa-solid fa-cloud",
+      "desc": "Containers, pipelines, infrastructure and keeping things running."
+    },
+    {
+      "slug": "ai",
+      "name": "AI",
+      "icon": "fa-solid fa-brain",
+      "desc": "Working with language models and data in real products."
+    },
+    {
+      "slug": "architecture",
+      "name": "Architecture",
+      "icon": "fa-solid fa-diagram-project",
+      "desc": "System design, trade-offs and patterns that last."
+    },
+    {
+      "slug": "cybersecurity",
+      "name": "Cybersecurity",
+      "icon": "fa-solid fa-shield-halved",
+      "desc": "Protecting apps, accounts and data from real attacks."
+    },
+    {
+      "slug": "database",
+      "name": "Database",
+      "icon": "fa-solid fa-database",
+      "desc": "Schemas, queries and choosing the right data store."
+    },
+    {
+      "slug": "web-design",
+      "name": "Web Design",
+      "icon": "fa-solid fa-palette",
+      "desc": "Layout, color, typography and interfaces people enjoy using."
+    },
+    {
+      "slug": "tools",
+      "name": "Developer Tools",
+      "icon": "fa-solid fa-terminal",
+      "desc": "Git, the command line, editors and open source workflows."
+    },
+    {
+      "slug": "career",
+      "name": "Career",
+      "icon": "fa-solid fa-briefcase",
+      "desc": "Learning, freelancing and growing as a developer."
+    },
+    {
+      "slug": "testing",
+      "name": "Testing",
+      "icon": "fa-solid fa-flask",
+      "desc": "Writing tests that catch real bugs without slowing you down."
+    }
+  ],
+  "settings": {
+    "author": {
+      "name": "Dipro Saha",
+      "role": "Web designer & developer",
+      "tagline": "CSE student, entrepreneur and tech enthusiast",
+      "location": "Manikganj, Bangladesh",
+      "email": "diprosaha3@gmail.com",
+      "phone": "+880 1821 6469 83",
+      "whatsapp": "8801821646983"
+    },
+    "social": {
+      "github": "https://github.com/dipro619",
+      "linkedin": "",
+      "facebook": "",
+      "instagram": "",
+      "x": "",
+      "youtube": "",
+      "portfolio": ""
+    },
+    "about": [
+      "I am Dipro Saha, a web designer and developer from Manikganj, Bangladesh. I am also a Computer Science student at Gono Bishwabidyalay, an entrepreneur and a tech enthusiast.",
+      "DevMusings is my blog. I write articles that explore an idea in depth, and guides that walk you through a task step by step, mostly about web development, AI and cybersecurity.",
+      "I have delivered 18+ projects for clients and for my own ventures. If you want a website or an app built, or just want to talk about tech, get in touch."
+    ],
+    "facts": [
+      {
+        "label": "Education",
+        "value": "Computer Science at Gono Bishwabidyalay"
+      },
+      {
+        "label": "Founder",
+        "value": "Zero Point"
+      },
+      {
+        "label": "Role",
+        "value": "Media Secretary at GBCDC"
+      },
+      {
+        "label": "Interests",
+        "value": "AI and Cybersecurity"
+      },
+      {
+        "label": "Projects",
+        "value": "18+ delivered"
+      },
+      {
+        "label": "Services",
+        "value": "Web Development, UI/UX Design, Branding, MS Office tasks, AI integration"
+      }
+    ],
+    "journey": [
+      {
+        "year": "2021",
+        "text": "Started programming with C, then moved into web development."
+      },
+      {
+        "year": "2022",
+        "text": "Finished a web development bootcamp and began freelancing."
+      },
+      {
+        "year": "2023",
+        "text": "Founded Zero Point and delivered 10+ client websites and apps."
+      },
+      {
+        "year": "2024",
+        "text": "Became Media Secretary at GBCDC and began exploring AI and Cybersecurity."
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "2fdd6b26-0daf-415f-88c2-2aede556ca20",
+      "name": "Dipro Saha",
+      "username": "dipr0_0",
+      "email": "sahadipro7@gmail.com",
+      "phone": "",
+      "location": "",
+      "bio": "",
+      "password": "f6ce1e11a0f776385a5895f607421227:abb71991e6b8da78e6e3fca235c63794356ecd14aaff6f0aafb992912686f33b9aca615be11f14f4b0faf1bf294760dc9a4c9d4f1c75e2359195a9a02cc24eb7",
+      "date": "2026-12-20T14:00:36.044Z"
+    }
+  ],
+  "sessions": {
+    "37fed247909ee2ed1e21ec36279e93342c611a899dd5ca2525d0926163b999a0": {
+      "userId": "2fdd6b26-0daf-415f-88c2-2aede556ca20",
+      "exp": 1800367236046
+    }
+  }
+}

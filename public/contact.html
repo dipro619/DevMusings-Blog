@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Contact | DevMusings</title>
+<!--HEAD-->
+</head>
+<body data-page="contact">
+<!--HEADER-->
+<main id="main">
+<div class="wrapper">
+  <div class="page-head"><h1>Contact</h1><p>Questions, corrections or ideas for a future post are all welcome.</p></div>
+  <div class="contact">
+    <form id="contactForm" novalidate>
+      <div class="field"><label for="cn">Your name</label><input id="cn" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="ce">Email address</label><input id="ce" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="cm">Message</label><textarea id="cm" name="message" required></textarea></div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-msg" id="contactMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="side-card" style="align-self:start"><h4>Other ways to reach me</h4><p>I read every message and reply within a few days.</p><ul class="reach" id="reach"></ul></div>
+  </div>
+</div>
+</main>
+<!--FOOTER-->
+</body>
+</html>
