@@ -98,11 +98,14 @@
     const key = PAGE === 'post' || PAGE === 'write' ? 'articles' : PAGE;
     document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.nav === key) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); } });
     const menu = $('#menuBtn'), nav = $('#nav');
-    menu.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    const setMenu = open => {
+      nav.classList.toggle('open', open);
       menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       menu.firstElementChild.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-    });
+    };
+    menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    document.addEventListener('click', e => { if (!nav.contains(e.target) && !menu.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
     const themeBtn = $('#themeBtn');
     const paint = () => { themeBtn.firstElementChild.className = document.documentElement.dataset.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon'; };
     themeBtn.addEventListener('click', () => {
