@@ -16,12 +16,17 @@ try {
   });
 } catch (e) { /* no .env file, that is fine */ }
 
-const PORT = process.env.PORT || 3000;
+// Settings: environment variable / .env first, then config.js, then a default.
+let CONFIG = {};
+try { CONFIG = require('./config'); } catch (e) { /* config.js is optional */ }
+const setting = (k, d) => (k in process.env ? process.env[k] : (CONFIG[k] !== undefined ? CONFIG[k] : d));
+
+const PORT = setting('PORT', 3000);
 const ROOT = path.join(__dirname, 'public');
 const DATA = path.join(__dirname, 'data');
 const UPLOADS = path.join(DATA, 'uploads');
 const DB_FILE = path.join(DATA, 'db.json');
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const ADMIN_PASSWORD = setting('ADMIN_PASSWORD', 'admin123') || 'admin123';
 const SESSION_DAYS = 30;
 fs.mkdirSync(UPLOADS, { recursive: true });
 
@@ -33,14 +38,89 @@ const MIME = {
 const ICON_RE = /^fa-(solid|brands|regular) fa-[a-z0-9-]{2,40}$/;
 const IMG_RE = /^\/uploads\/[a-f0-9]{24}\.(jpg|png|webp)$/;
 
-/* ---------- tiny JSON database ---------- */
-let db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-['posts', 'comments', 'messages', 'subscribers', 'users', 'categories', 'developers'].forEach(k => { db[k] = db[k] || []; });
-db.sessions = db.sessions || {}; db.settings = db.settings || {};
+/* ---------- database: MongoDB when MONGODB_URI is set, otherwise data/db.json ---------- */
+// All data is kept in memory for speed. Every change is saved straight away: to MongoDB
+// (only the documents that changed) or to the JSON file.
+const COLS = { posts: 'slug', categories: 'slug', developers: 'id', users: 'id', comments: 'id', messages: 'id', subscribers: 'email' };
+let db = null, storeKind = 'file', mdb = null, mclient = null;
+const snap = { sessions: new Map(), settings: '' };
+Object.keys(COLS).forEach(c => { snap[c] = new Map(); });
+const DBNAME = setting('MONGODB_DB', 'devmusings') || 'devmusings';
+
+function normalize() {
+  Object.keys(COLS).forEach(c => { db[c] = db[c] || []; });
+  db.sessions = db.sessions || {}; db.settings = db.settings || {};
+}
+function buildSnapshots() {
+  Object.keys(COLS).forEach(c => db[c].forEach(x => snap[c].set(String(x[COLS[c]]), JSON.stringify(x))));
+  Object.entries(db.sessions).forEach(([k, v]) => snap.sessions.set(k, JSON.stringify(v)));
+  snap.settings = JSON.stringify(db.settings);
+}
+function diff(name, entries) {
+  const map = snap[name], ops = [], apply = [], seen = new Set();
+  for (const [k, obj] of entries) {
+    seen.add(k); const str = JSON.stringify(obj);
+    if (map.get(k) !== str) { ops.push({ replaceOne: { filter: { _id: k }, replacement: Object.assign({ _id: k }, obj), upsert: true } }); apply.push([k, str]); }
+  }
+  for (const k of map.keys()) if (!seen.has(k)) { ops.push({ deleteOne: { filter: { _id: k } } }); apply.push([k, null]); }
+  return { ops, apply };
+}
+async function flushMongo() {
+  const jobs = Object.keys(COLS).map(c => [c, diff(c, db[c].map(x => [String(x[COLS[c]]), x]))]);
+  jobs.push(['sessions', diff('sessions', Object.entries(db.sessions))]);
+  for (const [name, d] of jobs) {
+    if (!d.ops.length) continue;
+    await mdb.collection(name).bulkWrite(d.ops, { ordered: false });
+    d.apply.forEach(([k, str]) => (str === null ? snap[name].delete(k) : snap[name].set(k, str)));
+  }
+  const str = JSON.stringify(db.settings);
+  if (str !== snap.settings) {
+    await mdb.collection('settings').replaceOne({ _id: 'site' }, Object.assign({ _id: 'site' }, db.settings), { upsert: true });
+    snap.settings = str;
+  }
+}
+let flushing = false, again = false;
+async function pump() {
+  if (flushing) { again = true; return; }
+  flushing = true;
+  try { do { again = false; await flushMongo(); } while (again); }
+  catch (e) { console.error('MongoDB save failed, retrying in 5 seconds:', e.message); setTimeout(pump, 5000).unref(); }
+  flushing = false;
+}
 function save() {
+  if (storeKind === 'mongodb') return pump();
   const tmp = DB_FILE + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
   fs.renameSync(tmp, DB_FILE);
+}
+async function shutdown() {
+  try { while (flushing) await new Promise(r => setTimeout(r, 50)); if (mdb) await flushMongo(); if (mclient) await mclient.close(); } catch (e) { /* ignore */ }
+  process.exit(0);
+}
+process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
+
+async function initDb() {
+  const fileData = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+  const uri = setting('MONGODB_URI', '');
+  if (!uri) { db = fileData; normalize(); return; }
+  let MongoClient;
+  try { ({ MongoClient } = require('mongodb')); } catch (e) { throw new Error('The "mongodb" package is missing. Run "npm install" in this folder, then start again.'); }
+  mclient = new MongoClient(uri, { serverSelectionTimeoutMS: parseInt(setting('MONGODB_TIMEOUT_MS', 0)) || 15000 });
+  try { await mclient.connect(); mdb = mclient.db(DBNAME); await mdb.command({ ping: 1 }); }
+  catch (e) { throw new Error('Could not connect to MongoDB: ' + e.message + '\n  Check that: (1) your internet works, (2) your IP address is allowed in Atlas under Network Access, (3) the username and password in config.js (or .env) are correct.'); }
+  storeKind = 'mongodb';
+  db = { sessions: {}, settings: {} };
+  for (const c of Object.keys(COLS)) db[c] = (await mdb.collection(c).find({}).toArray()).map(({ _id, ...rest }) => rest);
+  (await mdb.collection('sessions').find({}).toArray()).forEach(({ _id, ...rest }) => { db.sessions[_id] = rest; });
+  const site = await mdb.collection('settings').findOne({ _id: 'site' });
+  if (site) { const { _id, ...rest } = site; db.settings = rest; }
+  if (!db.posts.length && !db.categories.length) {
+    // first run: copy the starter content from data/db.json into MongoDB
+    Object.keys(COLS).forEach(c => { db[c] = fileData[c] || []; }); db.settings = fileData.settings || {};
+    console.log('First run: copying starter content (' + db.posts.length + ' posts) into MongoDB...');
+    await flushMongo();
+  }
+  buildSnapshots();
 }
 
 /* ---------- helpers ---------- */
@@ -200,6 +280,11 @@ async function api(req, res, url) {
   let match;
 
   /* ----- public ----- */
+  if (m === 'GET' && p === '/api/health') {
+    let ping = false;
+    if (mdb) { try { await mdb.command({ ping: 1 }); ping = true; } catch (e) { /* not reachable */ } }
+    return send(res, 200, { storage: storeKind, mongodbPing: ping, onVercel: !!process.env.VERCEL });
+  }
   if (m === 'GET' && p === '/api/posts') {
     const type = q.get('type'), cat = q.get('category'), term = (q.get('q') || '').toLowerCase().trim();
     let items = published().sort((a, b) => b.date.localeCompare(a.date));
@@ -328,7 +413,7 @@ async function api(req, res, url) {
 
   if (m === 'POST' && p === '/api/admin/logout') { adminTokens.delete(req.headers['x-admin-token']); return send(res, 200, { ok: true }); }
   if (m === 'GET' && p === '/api/admin/overview') {
-    return send(res, 200, { posts: db.posts.filter(x => x.status !== 'draft').length, drafts: db.posts.filter(x => x.status === 'draft').length, categories: db.categories.length, developers: db.developers.length, users: db.users.length, comments: db.comments.length, messages: db.messages.length, subscribers: db.subscribers.length });
+    return send(res, 200, { posts: db.posts.filter(x => x.status !== 'draft').length, drafts: db.posts.filter(x => x.status === 'draft').length, categories: db.categories.length, developers: db.developers.length, users: db.users.length, comments: db.comments.length, messages: db.messages.length, subscribers: db.subscribers.length, storage: storeKind });
   }
   if (m === 'POST' && p === '/api/admin/password') {
     const b = await readBody(req);
@@ -436,7 +521,7 @@ async function api(req, res, url) {
 }
 
 /* ---------- server ---------- */
-http.createServer(async (req, res) => {
+initDb().then(() => http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
     let pathname = decodeURIComponent(url.pathname);
@@ -455,6 +540,6 @@ http.createServer(async (req, res) => {
   }
 }).listen(PORT, () => {
   console.log('\nDevMusings is running:  http://localhost:' + PORT);
+  console.log('Storage:                ' + (storeKind === 'mongodb' ? 'MongoDB (database "' + DBNAME + '")' : 'data/db.json'));
   console.log('Admin panel:            http://localhost:' + PORT + '/admin');
-  if (!process.env.ADMIN_PASSWORD) console.log('Admin password:         admin123  (change it in Admin > Settings, or set ADMIN_PASSWORD)\n');
-});
+})).catch(err => { console.error('\nCould not start DevMusings.\n' + err.message + '\n'); process.exit(1); });
