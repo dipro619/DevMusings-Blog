@@ -392,3 +392,40 @@ a.reach-link:hover .ric{background:var(--blue);color:var(--blue-ink);transform:s
 }
 @media (max-width:600px){.fgrid,.two{grid-template-columns:1fr}.login-link{display:none}.gallery.g3{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- responsive fixes ---------- */
+.nav-auth{display:none}
+@media (max-width:860px){
+  .bar{gap:.75rem}
+  .nav{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;box-shadow:0 12px 24px rgba(0,0,0,.12)}
+}
+@media (max-width:600px){
+  .wrapper{width:calc(100% - 2rem)}
+  .bar{gap:.5rem}
+  .brand{font-size:1.15rem;gap:.4rem;min-width:0}
+  .tools{gap:.1rem;flex-shrink:0}
+  .icon-btn{width:38px}
+  .auth-slot{margin-left:0}
+  .auth-slot>.btn{display:none}
+  .nav-auth{display:flex;gap:.6rem;margin-top:.6rem;padding-top:.8rem;border-top:1px solid var(--line)}
+  .nav .nav-auth a{flex:1;justify-content:center;border:1px solid var(--line)}
+  body:has(#userBtn) .nav-auth{display:none}
+  .page-head{padding-top:1.75rem;padding-bottom:1.25rem}
+  .page-head h1{font-size:1.75rem}
+  .layout,.contact,.cat-list,.about,.write-wrap{padding-bottom:2.5rem}
+  .admin-box{padding:1rem}
+  .cat-list,.cards,.facts{grid-template-columns:minmax(0,1fr)}
+  .search-form{flex-wrap:wrap}
+  .prose,.article-head,.comment{overflow-wrap:anywhere}
+  .prose pre{max-width:100%;overflow-x:auto}
+  .admin-main{width:calc(100% - 1.5rem);padding-top:1rem}
+  .admin-top{padding:.6rem .75rem;gap:.5rem}
+  .admin-brand{font-size:1rem}
+  .admin-top .btn i,.admin-brand i{display:none}
+  .admin-row{flex-wrap:wrap}
+  .admin-content{min-width:0;overflow-x:auto}
+  input,select,textarea{font-size:16px}
+}
+/* hidden radio buttons must not widen the page */
+.seg-opt,.ic-opt{position:relative}
+.seg-opt input,.ic-opt input{width:1px;height:1px;padding:0}
